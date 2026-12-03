@@ -1,12 +1,20 @@
 {
   "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    // Tools for the sim: MSYS2 gcc + the CMake/Ninja bundled with the STM32 extension
+    "env": {
+      "PATH": "C:\\msys64\\ucrt64\\bin;${env:LOCALAPPDATA}\\stm32cube\\bundles\\cmake\\4.4.0+st.1\\bin;${env:LOCALAPPDATA}\\stm32cube\\bundles\\ninja\\1.13.1+st.1\\bin;${env:PATH}",
+      "CMAKE_GENERATOR": "Ninja",
+      "CC": "gcc"
+    }
+  },
   "tasks": [
     {
       "label": "Configure",
       "type": "shell",
       "command": "cmake",
       "args": ["-S", "sim", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug"],
-      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {
@@ -14,8 +22,14 @@
       "type": "shell",
       "command": "cmake",
       "args": ["--build", "build", "-j"],
-      "options": { "cwd": "${workspaceFolder}" },
       "dependsOn": "Configure",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run simulator",
+      "type": "shell",
+      "command": ".\\build\\bin\\lvgl_simulator.exe",
+      "dependsOn": "CMake build",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
     }

@@ -27,6 +27,6 @@ void updateMainData(void);
 
 void processCAN(int id, uint8_t *data);
 
-int calculateGear(uint16_t gv);
+char calculateGear(uint16_t gv);
 
 #endif

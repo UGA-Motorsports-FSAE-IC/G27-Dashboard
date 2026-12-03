@@ -187,6 +187,8 @@ extern lv_font_t * font_h4;
 extern lv_font_t * font_h3;
 extern lv_font_t * font_h2;
 extern lv_font_t * font_h1;
+extern lv_font_t * font_gear;
+extern lv_font_t * font_script;
 
 
 /*----------------
@@ -248,7 +250,6 @@ extern const void * icon_wifi_zero;
 extern lv_subject_t * subject_theme_dark;
 extern lv_subject_t * subject_brightness;
 extern lv_subject_t * subject_show_keyboard;
-extern lv_subject_t * subject_rpm_value;
 extern lv_subject_t * subject_rpm;
 extern lv_subject_t * subject_speed;
 extern lv_subject_t * subject_gear;

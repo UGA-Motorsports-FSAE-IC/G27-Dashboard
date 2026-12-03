@@ -33,11 +33,13 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/body_sm_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_body_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_body_symbols_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_gear_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h1_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h2_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h3_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h4_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_h5_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_script_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/title_large_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_down_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_arrow_left_data.c

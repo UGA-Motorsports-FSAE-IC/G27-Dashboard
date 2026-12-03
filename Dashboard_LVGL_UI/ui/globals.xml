@@ -190,6 +190,26 @@
 			symbols="°—•"
 			as_file="false"
 		/>
+		<!-- Big gear digit on screen1: digits + N only, to keep it small in flash -->
+		<bin
+			name="font_gear"
+			size="100"
+			src_path="fonts/Montserrat-Bold.ttf"
+			bpp="4"
+			range="0x30-0x39"
+			symbols="N"
+			as_file="false"
+		/>
+		<!-- Script font for the motto on screen1 (Pacifico, OFL: fonts/Pacifico-OFL.txt).
+		     Only the glyphs of the motto are included; add letters to symbols to use more. -->
+		<bin
+			name="font_script"
+			size="40"
+			src_path="fonts/Pacifico-Regular.ttf"
+			bpp="4"
+			symbols=" Sicem’"
+			as_file="false"
+		/>
 	</fonts>
 
 	<!-- Observable model the UI binds to. Add your own and bind widgets with bind_value / bind_checked / bind_text or in "{}" -->
@@ -213,7 +233,6 @@
 			value="0"
 			help="Wether to show a keyboard "
 		/>
-		<int name="subject_rpm_value" value="0" min_value="0" max_value="10500" help="Engine RPM as a number (drives the RPM bar)" />
 		<string name="subject_rpm" value="null" />
 		<string name="subject_speed" value="null" />
 		<string name="subject_gear" value="?" />

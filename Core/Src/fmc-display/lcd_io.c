@@ -10,7 +10,8 @@
 #include "gfxfont.h"
 #include <string.h>
 
-extern uint16_t framebuffer[];
+uint16_t framebuffer[FRAMEBUFFER_SIZE] __attribute__((section(".screenbuffer"), aligned(32)));
+
 extern DMA2D_HandleTypeDef hdma2d;
 extern uint8_t CDC_Transmit_FS(uint8_t* Buf, uint16_t Len);
 
@@ -76,7 +77,15 @@ void resetScreen() {
 
 void initializeScreen() {
 	commandAndData(0x01, NULL, 0);
+	HAL_Delay(120);   // soft reset needs >=5 ms (120 ms if it was asleep)
 	commandAndData(0x11, NULL, 0);
+	HAL_Delay(120);   // sleep out needs 120 ms before the next command
+	{
+		// MADCTL: MV=1 -> 480x320 landscape, row-major writes (what LVGL sends). BGR=1.
+		// Upside down? use 0xE8. Mirrored? toggle 0x40 or 0x80. Red/blue swapped? toggle 0x08.
+		uint16_t data[] = {0x00E8};
+		commandAndData(0x36, data, sizeof(data) / sizeof(data[0]));
+	}
 	{
 		uint16_t data[] = {0x0055};
 		commandAndData(0x3A, data, sizeof(data) / sizeof(data[0]));

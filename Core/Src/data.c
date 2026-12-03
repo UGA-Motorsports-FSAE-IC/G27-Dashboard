@@ -36,7 +36,6 @@ void processCAN(int id, uint8_t *data) {
             rpmVal = ((uint16_t)data[6] << 8) + data[7];
             UpdateShiftLights(&htim2, TIM_CHANNEL_1, ledcolors, ledbytes, rpmVal, G1);
             lv_subject_snprintf(subject_rpm, "%u", rpmVal);
-            lv_subject_set_int(subject_rpm_value, rpmVal);   /* RPM bar */
             break;
         }
 
@@ -49,8 +48,8 @@ void processCAN(int id, uint8_t *data) {
 
         case GEARCANID: {
             uint16_t gearVal = ((uint16_t)data[3] << 8) | data[2];
-            int gearNum = calculateGear(gearVal);
-            lv_subject_snprintf(subject_gear, "%d", gearNum);
+            char gear = calculateGear(gearVal);
+            lv_subject_snprintf(subject_gear, "%c", gear);
             break;
         }
 
@@ -108,22 +107,22 @@ void processCAN(int id, uint8_t *data) {
     }
 }
 
-int calculateGear(uint16_t gv) {
+char calculateGear(uint16_t gv) {
 	if (gv > 385 && gv < 685) {
-		return 1;
+		return '1';
 	} else if (gv >= 685 && gv < 1065) {
-		return 7;
+		return 'N';
 	} else if (gv >= 1065 && gv < 1335) {
-		return 2;
+		return '2';
 	} else if (gv >= 1335 && gv < 2014) {
-		return 3;
+		return '3';
 	} else if (gv >= 2014 && gv < 2466) {
-		return 4;
+		return '4';
 	} else if (gv >= 2466 && gv < 3000) {
-		return 5;
+		return '5';
 	} else if (gv >= 3000 && gv < 3689) {
-		return 6;
+		return '6';
 	} else {
-		return 8;
+		return '?';
 	}
 }

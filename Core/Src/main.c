@@ -250,7 +250,6 @@ int main(void)
 
   HAL_TIM_Base_Start_IT(&htim15);
 
-  /* LCD + LVGL + Editor UI (screen1). See Core/Src/display.c */
   displayInit();
 
   MX_IWDG1_Init();
@@ -285,7 +284,6 @@ int main(void)
 		  dataRecieved = 0;
 	  }
 
-	  /* LVGL redraws only what changed, at most every LV_DEF_REFR_PERIOD ms */
 	  displayTask();
 
 	  if (resetFlag) {

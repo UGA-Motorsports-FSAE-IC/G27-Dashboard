@@ -81,6 +81,10 @@ lv_font_t * font_h2;
 extern lv_font_t font_h2_data;
 lv_font_t * font_h1;
 extern lv_font_t font_h1_data;
+lv_font_t * font_gear;
+extern lv_font_t font_gear_data;
+lv_font_t * font_script;
+extern lv_font_t font_script_data;
 
 /*----------------
  * Images
@@ -199,7 +203,6 @@ lv_style_t style_scrollbar;
 lv_subject_t * subject_theme_dark;
 lv_subject_t * subject_brightness;
 lv_subject_t * subject_show_keyboard;
-lv_subject_t * subject_rpm_value;
 lv_subject_t * subject_rpm;
 lv_subject_t * subject_speed;
 lv_subject_t * subject_gear;
@@ -302,6 +305,18 @@ void ui_init_gen(const char * asset_path)
             /* font_h1 */
             /* get font 'font_h1' from a C array */
             font_h1 = &font_h1_data;
+
+        }
+        if (!font_gear) {
+            /* font_gear */
+            /* get font 'font_gear' from a C array */
+            font_gear = &font_gear_data;
+
+        }
+        if (!font_script) {
+            /* font_script */
+            /* get font 'font_script' from a C array */
+            font_script = &font_script_data;
 
         }
     }
@@ -565,10 +580,6 @@ void ui_init_gen(const char * asset_path)
     lv_subject_set_int(subject_brightness, 60);
     subject_show_keyboard = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(subject_show_keyboard, 0);
-    subject_rpm_value = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(subject_rpm_value, 0);
-    lv_subject_set_max_value_int(subject_rpm_value, 10500);
-    lv_subject_set_int(subject_rpm_value, 0);
     static char subject_rpm_buf[UI_SUBJECT_STRING_LENGTH];
     static char subject_rpm_prev_buf[UI_SUBJECT_STRING_LENGTH];
     subject_rpm = lv_subject_create(LV_SUBJECT_TYPE_STRING);
@@ -630,6 +641,8 @@ void ui_init_gen(const char * asset_path)
     check_font(&font_h3, "font_h3");
     check_font(&font_h2, "font_h2");
     check_font(&font_h1, "font_h1");
+    check_font(&font_gear, "font_gear");
+    check_font(&font_script, "font_script");
 
     /* Register fonts */
     lv_xml_register_font(NULL, "font_body_symbols", font_body_symbols);
@@ -643,12 +656,13 @@ void ui_init_gen(const char * asset_path)
     lv_xml_register_font(NULL, "font_h3", font_h3);
     lv_xml_register_font(NULL, "font_h2", font_h2);
     lv_xml_register_font(NULL, "font_h1", font_h1);
+    lv_xml_register_font(NULL, "font_gear", font_gear);
+    lv_xml_register_font(NULL, "font_script", font_script);
 
     /* Register subjects */
     lv_xml_register_subject(NULL, "subject_theme_dark", subject_theme_dark);
     lv_xml_register_subject(NULL, "subject_brightness", subject_brightness);
     lv_xml_register_subject(NULL, "subject_show_keyboard", subject_show_keyboard);
-    lv_xml_register_subject(NULL, "subject_rpm_value", subject_rpm_value);
     lv_xml_register_subject(NULL, "subject_rpm", subject_rpm);
     lv_xml_register_subject(NULL, "subject_speed", subject_speed);
     lv_xml_register_subject(NULL, "subject_gear", subject_gear);
