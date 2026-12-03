@@ -18,12 +18,12 @@ extern uint8_t CDC_Transmit_FS(uint8_t* Buf, uint16_t Len);
  */
 void modifySpace(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2) {
 	{
-		uint16_t data[] = {(y1 >> 8) & 0x00FF, y1 & 0x00FF, (y2 >> 8) & 0x00FF, y2 & 0x00FF};
-		commandAndData(0x2A, data, sizeof(data));
+		uint16_t data[] = {(x1 >> 8) & 0x00FF, x1 & 0x00FF, (x2 >> 8) & 0x00FF, x2 & 0x00FF};
+		commandAndData(0x2A, data, 4);   // column = x (landscape, MADCTL MV=1)
 	}
 	{
-		uint16_t data[] = {(x1 >> 8) & 0x00FF, x1 & 0x00FF, (x2 >> 8) & 0x00FF, x2 & 0x00FF};
-		commandAndData(0x2B, data, sizeof(data));
+		uint16_t data[] = {(y1 >> 8) & 0x00FF, y1 & 0x00FF, (y2 >> 8) & 0x00FF, y2 & 0x00FF};
+		commandAndData(0x2B, data, 4);   // page = y
 	}
 }
 

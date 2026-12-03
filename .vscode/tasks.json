@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  // LVGL PC simulator (Dashboard_LVGL_UI/ui/sim): screen1 with fake data.
+  // Run with Ctrl+Shift+P -> "Tasks: Run Task" -> "Run LVGL simulator".
+  "options": {
+    "cwd": "${workspaceFolder}/Dashboard_LVGL_UI/ui",
+    // MSYS2 gcc + the CMake/Ninja bundled with the STM32 extension
+    "env": {
+      "PATH": "C:\\msys64\\ucrt64\\bin;${env:LOCALAPPDATA}\\stm32cube\\bundles\\cmake\\4.4.0+st.1\\bin;${env:LOCALAPPDATA}\\stm32cube\\bundles\\ninja\\1.13.1+st.1\\bin;${env:PATH}",
+      "CMAKE_GENERATOR": "Ninja",
+      "CC": "gcc"
+    }
+  },
+  "tasks": [
+    {
+      "label": "Sim: configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["-S", "sim", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Sim: build",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "build", "-j"],
+      "dependsOn": "Sim: configure",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run LVGL simulator",
+      "type": "shell",
+      "command": "./build/bin/lvgl_simulator.exe",
+      "dependsOn": "Sim: build",
+      "problemMatcher": []
+    }
+  ]
+}

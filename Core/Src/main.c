@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "stm32h7xx_hal.h"
 #include "usb_device.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -33,6 +34,7 @@
 #include "data.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "display.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -155,7 +157,6 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
   }
 }
 
-uint32_t lastDraw = 0;
 
 void updateMainData(void) {
   processCAN(id, rxData);
@@ -249,7 +250,7 @@ int main(void)
 
   HAL_TIM_Base_Start_IT(&htim15);
 
-  lcdInit();
+  displayInit();
 
   MX_IWDG1_Init();
 
@@ -283,10 +284,7 @@ int main(void)
 		  dataRecieved = 0;
 	  }
 
-	  if (HAL_GetTick() - lastDraw >= 50) {
-	      lastDraw = HAL_GetTick();
-	      domainscreen();
-	  }
+	  displayTask();
 
 	  if (resetFlag) {
 		  NVIC_SystemReset();

@@ -1,0 +1,205 @@
+<screen>
+	<styles>
+		<style
+			name="card"
+			bg_color="0x000000"
+			border_width="2"
+			border_color="0xE10600"
+			outline_width="1"
+			outline_color="0xFFFFFF"
+			outline_pad="0"
+			radius="8"
+			pad_all="0"
+		/>
+		<style name="title" text_color="0xAAAAAA" text_font="body_sm" />
+		<style name="value" text_color="0xFFFFFF" text_font="title_large" />
+		<style name="unit" text_color="0x888888" text_font="body_sm" />
+	</styles>
+
+	<view style_bg_color="0x000000" style_pad_all="0" scrollable="false">
+		<!-- LEFT: coolant + oil pressure -->
+		<lv_obj
+			x="6"
+			y="6"
+			width="142"
+			height="108"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="COOLANT" align="top_mid" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label
+				name="coolant_val"
+				text="82"
+				bind_text="subject_coolant"
+				align="center"
+			>
+				<style name="value" />
+			</lv_label>
+			<lv_label text="&#176;F" align="bottom_mid" y="-6">
+				<style name="unit" />
+			</lv_label>
+		</lv_obj>
+
+		<lv_obj
+			x="6"
+			y="120"
+			width="142"
+			height="108"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="OIL PRESSURE" align="top_mid" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label
+				name="oil_press_val"
+				text="4.2"
+				bind_text="subject_oil_press"
+				align="center"
+			>
+				<style name="value" />
+			</lv_label>
+			<lv_label text="bar" align="bottom_mid" y="-6">
+				<style name="unit" />
+			</lv_label>
+		</lv_obj>
+
+		<!-- CENTER: gear, rpm, speed -->
+		<lv_obj
+			x="154"
+			y="6"
+			width="172"
+			height="222"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="RPM" align="top_left" x="8" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label
+				name="rpm_val"
+				bind_text="subject_rpm"
+				align="top_left"
+				x="8"
+				y="22"
+				style_text_color="0xFFFFFF"
+				style_text_font="body_lg"
+			/>
+			<lv_label text="SPEED" align="top_right" x="-8" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label
+				name="speed_val"
+				bind_text="subject_speed"
+				align="top_right"
+				x="-8"
+				y="22"
+				style_text_color="0xFFFFFF"
+				style_text_font="body_lg"
+			/>
+			<lv_label
+				name="gear_val"
+				bind_text="subject_gear"
+				align="center"
+				y="12"
+				style_text_color="0xFFFFFF"
+				style_text_font="font_gear"
+			/>
+			<lv_label text="GEAR" align="bottom_mid" y="-6">
+				<style name="unit" />
+			</lv_label>
+		</lv_obj>
+
+		<!-- RIGHT: battery + air tank pressure -->
+		<lv_obj
+			x="332"
+			y="6"
+			width="142"
+			height="108"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="BATTERY" align="top_mid" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label
+				name="battery_val"
+				text="13.8"
+				bind_text="subject_battery"
+				align="center"
+			>
+				<style name="value" />
+			</lv_label>
+			<lv_label text="V" align="bottom_mid" y="-6">
+				<style name="unit" />
+			</lv_label>
+		</lv_obj>
+
+		<lv_obj
+			x="332"
+			y="120"
+			width="142"
+			height="108"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="AIR TANK" align="top_mid" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label
+				name="air_tank_val"
+				text="8.0"
+				bind_text="subject_air_tank"
+				align="center"
+			>
+				<style name="value" />
+			</lv_label>
+			<lv_label text="bar" align="bottom_mid" y="-6">
+				<style name="unit" />
+			</lv_label>
+		</lv_obj>
+
+		<!-- BOTTOM: spare slot left, motto center, spare slot right -->
+		<lv_obj
+			x="6"
+			y="234"
+			width="142"
+			height="80"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="AUX 1" align="top_mid" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label name="aux1_val" text="--" align="center" y="8">
+				<style name="value" />
+			</lv_label>
+		</lv_obj>
+
+		<lv_label
+			text="Sic ’em"
+			align="top_mid"
+			y="255"
+			style_text_color="0xFFFFFF"
+			style_text_font="font_script"
+		/>
+
+		<lv_obj
+			x="332"
+			y="234"
+			width="142"
+			height="80"
+			scrollable="false"
+		>
+			<style name="card" />
+			<lv_label text="AUX 2" align="top_mid" y="6">
+				<style name="title" />
+			</lv_label>
+			<lv_label name="aux2_val" text="--" align="center" y="8">
+				<style name="value" />
+			</lv_label>
+		</lv_obj>
+	</view>
+</screen>

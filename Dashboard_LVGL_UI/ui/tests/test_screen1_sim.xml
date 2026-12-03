@@ -1,0 +1,100 @@
+<!-- Simulated drive for screen1: feeds fake CAN data into the dashboard subjects
+     so you can watch every widget update without the car.
+
+     Values are formatted the same way Core/Src/data.c formats them
+     (RPM as "%u", battery as "13.8", etc.), so what you see here matches the car.
+
+     Run it in the Editor's test runner, or from the CLI:
+       lvglpro run-test . tests/test_screen1_sim.xml   (add the slowdown option, value 3, to watch it slowly)
+     Tests are never exported to C, so none of this reaches the firmware. -->
+<test width="480" height="320">
+	<view extends="screen1" />
+
+	<steps>
+		<!-- Key on, engine off -->
+		<subject_set subject="subject_rpm" value="0" />
+		<subject_set subject="subject_speed" value="0" />
+		<subject_set subject="subject_gear" value="8" />
+		<subject_set subject="subject_coolant" value="25" />
+		<subject_set subject="subject_oil_press" value="0" />
+		<subject_set subject="subject_battery" value="12.6" />
+		<subject_set subject="subject_air_tank" value="95" />
+		<wait ms="800" />
+
+		<!-- Idle -->
+		<subject_set subject="subject_rpm" value="1800" />
+		<subject_set subject="subject_oil_press" value="25" />
+		<subject_set subject="subject_battery" value="14.1" />
+		<subject_set subject="subject_coolant" value="70" />
+		<wait ms="800" />
+
+		<!-- 1st gear pull -->
+		<subject_set subject="subject_gear" value="1" />
+		<subject_set subject="subject_rpm" value="5000" />
+		<subject_set subject="subject_speed" value="12" />
+		<wait ms="300" />
+		<subject_set subject="subject_rpm" value="8000" />
+		<subject_set subject="subject_speed" value="22" />
+		<subject_set subject="subject_oil_press" value="55" />
+		<wait ms="300" />
+		<subject_set subject="subject_rpm" value="10200" />
+		<subject_set subject="subject_speed" value="29" />
+		<wait ms="300" />
+
+		<!-- Upshift to 2nd (air used by the shifter) -->
+		<subject_set subject="subject_gear" value="2" />
+		<subject_set subject="subject_air_tank" value="88" />
+		<subject_set subject="subject_rpm" value="7600" />
+		<wait ms="300" />
+		<subject_set subject="subject_rpm" value="10100" />
+		<subject_set subject="subject_speed" value="41" />
+		<subject_set subject="subject_coolant" value="88" />
+		<wait ms="300" />
+
+		<!-- Upshift to 3rd -->
+		<subject_set subject="subject_gear" value="3" />
+		<subject_set subject="subject_air_tank" value="81" />
+		<subject_set subject="subject_rpm" value="8000" />
+		<wait ms="300" />
+		<subject_set subject="subject_rpm" value="10200" />
+		<subject_set subject="subject_speed" value="54" />
+		<wait ms="300" />
+
+		<!-- Upshift to 4th, engine running hot (> 220 lights the coolant LED on the car) -->
+		<subject_set subject="subject_gear" value="4" />
+		<subject_set subject="subject_air_tank" value="74" />
+		<subject_set subject="subject_rpm" value="8400" />
+		<subject_set subject="subject_speed" value="63" />
+		<subject_set subject="subject_coolant" value="224" />
+		<wait ms="800" />
+
+		<!-- Braking, downshifts back to 1st -->
+		<subject_set subject="subject_gear" value="3" />
+		<subject_set subject="subject_rpm" value="9000" />
+		<subject_set subject="subject_speed" value="45" />
+		<wait ms="300" />
+		<subject_set subject="subject_gear" value="2" />
+		<subject_set subject="subject_rpm" value="8800" />
+		<subject_set subject="subject_speed" value="30" />
+		<wait ms="300" />
+		<subject_set subject="subject_gear" value="1" />
+		<subject_set subject="subject_rpm" value="6000" />
+		<subject_set subject="subject_speed" value="14" />
+		<subject_set subject="subject_coolant" value="95" />
+		<wait ms="300" />
+
+		<!-- Stopped in neutral (calculateGear() returns 8 when no gear is detected) -->
+		<subject_set subject="subject_gear" value="8" />
+		<subject_set subject="subject_rpm" value="1800" />
+		<subject_set subject="subject_speed" value="0" />
+		<subject_set subject="subject_oil_press" value="25" />
+		<wait ms="800" />
+
+		<!-- Low battery -->
+		<subject_set subject="subject_battery" value="11.9" />
+		<wait ms="800" />
+
+		<!-- Sanity check that the screen took the final values -->
+		<subject_compare subject="subject_gear" value="8" />
+	</steps>
+</test>
