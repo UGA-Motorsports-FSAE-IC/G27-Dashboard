@@ -1,3 +1,6 @@
 [submodule "Drivers/lvgl"]
 	path = Drivers/lvgl
 	url = https://github.com/lvgl/lvgl.git
+[submodule "External/OpenBLT"]
+	path = External/OpenBLT
+	url = https://github.com/feaser/openblt.git
